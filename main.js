@@ -771,6 +771,7 @@ function createMainWindow() {
     'nav:back',
     'nav:forward',
     'nav:reload',
+    'nav:open-external',
     'mode:toggle',
   ];
   for (const ch of channels) ipcMain.removeAllListeners(ch);
@@ -797,6 +798,10 @@ function createMainWindow() {
     if (teamsView && !teamsView.webContents.isDestroyed()) {
       teamsView.webContents.reload();
     }
+  });
+  ipcMain.on('nav:open-external', () => {
+    const u = teamsView && !teamsView.webContents.isDestroyed() ? teamsView.webContents.getURL() : '';
+    if (u && /^https?:\/\//i.test(u)) shell.openExternal(u).catch(() => {});
   });
   ipcMain.on('mode:toggle', () => switchMode(currentMode === 'work' ? 'personal' : 'work'));
 

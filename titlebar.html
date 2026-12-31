@@ -123,6 +123,17 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
+      @media (prefers-color-scheme: light) {
+        html, body { background: #f3f4f6; color: #1f2937; border-bottom-color: #d1d5db; }
+        .title { color: #1f2937; }
+        .mode-pill { background: #e5e7eb; border-color: #d1d5db; color: #1f2937; }
+        .mode-pill:hover { background: #d1d5db; color: #111827; }
+        button.icon-btn { color: #374151; }
+        button.icon-btn:hover:not(:disabled) { background: #e5e7eb; color: #111827; }
+        button.ctrl { background: #e5e7eb; color: #1f2937; }
+        button.ctrl:hover { background: #d1d5db; }
+        .divider { background: #d1d5db; }
+      }
     </style>
   </head>
   <body>
@@ -141,6 +152,9 @@
       </div>
       <div class="title" id="title">Microsoft Teams</div>
       <div class="controls">
+        <button class="icon-btn" id="open-ext" title="Open in browser" aria-label="Open in browser">
+          <svg viewBox="0 0 12 12"><path d="M5 2.5H2.8A1.3 1.3 0 0 0 1.5 3.8v5.4a1.3 1.3 0 0 0 1.3 1.3h5.4a1.3 1.3 0 0 0 1.3-1.3V7" /><path d="M7.2 1.5h3.3v3.3" /><line x1="10.3" y1="1.7" x2="5.5" y2="6.5" /></svg>
+        </button>
         <button class="icon-btn" id="pin" title="Always on top" aria-label="Always on top">
           <svg viewBox="0 0 12 12"><path d="M4.2 2h3.6l-.5 3 1.7 1.8H3L4.7 5z" /><line x1="6" y1="6.8" x2="6" y2="10.2" /></svg>
         </button>
@@ -167,6 +181,7 @@
       document.getElementById('back').addEventListener('click', () => window.titlebar.goBack());
       document.getElementById('forward').addEventListener('click', () => window.titlebar.goForward());
       document.getElementById('reload').addEventListener('click', () => window.titlebar.reload());
+      document.getElementById('open-ext').addEventListener('click', () => window.titlebar.openExternal());
       modeBtn.addEventListener('click', () => window.titlebar.toggleMode());
       pinBtn.addEventListener('click', () => window.titlebar.toggleAlwaysOnTop());
       document.getElementById('min').addEventListener('click', () => window.titlebar.minimize());
