@@ -50,10 +50,8 @@ Screen sharing on Microsoft Teams under Wayland has long been painful on Linux. 
 ### From the Snap Store
 
 ```bash
-sudo snap install teams-wayland --edge
+sudo snap install teams-wayland
 ```
-
-*(Replace `--edge` once promoted to `stable`.)*
 
 Connect optional media/power interfaces if needed:
 
