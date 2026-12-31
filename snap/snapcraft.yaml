@@ -1,7 +1,12 @@
 name: teams-wayland
+title: Teams Wayland
 base: core24
 version: "1.0.0"
 summary: Microsoft Teams desktop client with Wayland/PipeWire screen sharing
+icon: snap/gui/icon.png
+source-code: https://github.com/sabghat90/teams-wayland-linux
+issues: https://github.com/sabghat90/teams-wayland-linux/issues
+website: https://github.com/sabghat90/teams-wayland-linux
 description: |
   An unofficial Electron desktop client for Microsoft Teams (Work/School and
   Personal) built for Linux with working native Wayland and PipeWire screen
