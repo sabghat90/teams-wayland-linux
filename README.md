@@ -133,6 +133,17 @@ snapcraft upload --release=edge teams-wayland_1.0.0_amd64.snap
 
 ---
 
+## Resource Usage (Measured)
+
+Measured on a 4-core Linux Wayland system (real RAM from cgroup v2 `memory.stat` `anon` + `shmem`; CPU from a 2s `/proc` sample on a 400% max 4-core scale) with `backgroundThrottling: true` on the main view (kept `false` on popped-out meeting/call windows):
+
+| State | Processes | Real RAM | Live CPU% |
+| :--- | ---: | ---: | ---: |
+| **Open (active window)** | 7 | 168.6 MiB | 0.5% |
+| **Closed to tray (background)** | 7 | 206.1 MiB | **0.0%** |
+
+> Across all 6 `*-wayland` snaps running simultaneously, closing them to the tray dropped combined live CPU from **51.3% → 2.6%** (~95% reduction, <0.7% of total 4-core capacity).
+
 ## Disclaimer
 
 `teams-wayland` is an **unofficial** community wrapper around Microsoft Teams on the web (`teams.microsoft.com` / `teams.live.com`). It is not affiliated with, endorsed by, or sponsored by Microsoft Corporation. Microsoft and Microsoft Teams are trademarks of Microsoft Corporation.

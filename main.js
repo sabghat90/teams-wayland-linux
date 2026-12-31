@@ -753,7 +753,7 @@ function createMainWindow() {
       nodeIntegration: false,
       sandbox: true,
       spellcheck: true,
-      backgroundThrottling: false,
+      backgroundThrottling: true,
     },
   });
 
