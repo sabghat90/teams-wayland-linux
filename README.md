@@ -36,6 +36,16 @@ Screen sharing on Microsoft Teams under Wayland has long been painful on Linux. 
 
 ---
 
+## Why `teams-wayland`?
+
+Many unofficial Linux Electron wrappers default to XWayland (causing blurry text on fractional scaling), break screen sharing on Wayland, stay on older bases (`core18`/`core20`/`core22`), or burn CPU in the background. `teams-wayland` is built differently:
+
+- **Native Wayland + PipeWire screen sharing:** Launches with `--ozone-platform=wayland` and `WebRTCPipeWireCapturer` on `core24` + `extensions: [gnome]`, with a built-in picker fallback so screen sharing works reliably on Wayland meetings.
+- **Zero DOM injection:** Uses Electron 37's `BaseWindow` + separate `WebContentsView`s — **0** calls to `executeJavaScript` or `insertCSS` — so Microsoft Teams updates won't break the app.
+- **Hardened & strictly confined:** Snap `confinement: strict` on Ubuntu 24.04 (`core24`), plus renderer hardening (`contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`), explicit host allowlist (`ALLOWED_HOST_SUFFIXES`), and explicit permission allowlist (`ALLOWED_PERMISSIONS`). External links open safely in your default browser.
+- **Low idle CPU, responsive calls:** `backgroundThrottling: true` on the main view keeps background CPU near **0.0%** in the tray, while popped-out meeting/call windows stay unthrottled so active calls remain smooth.
+- **Lean, modern package:** Trimmed Electron 37.10.3 build (~**102 MB** `.snap`) sharing the host `gnome-46-2404` and `mesa-2404` runtimes.
+
 ## Features
 
 - **Native Wayland & PipeWire screen sharing** via `xdg-desktop-portal` (with built-in screen/window picker fallback).

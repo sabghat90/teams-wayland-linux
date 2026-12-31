@@ -8,15 +8,23 @@ source-code: https://github.com/sabghat90/teams-wayland-linux
 issues: https://github.com/sabghat90/teams-wayland-linux/issues
 website: https://github.com/sabghat90/teams-wayland-linux
 description: |
-  An unofficial Electron desktop client for Microsoft Teams (Work/School and
-  Personal) built for Linux with working native Wayland and PipeWire screen
-  sharing via xdg-desktop-portal.
+  An unofficial Electron 37 desktop client for Microsoft Teams (Work/School and
+  Personal) built for native Linux Wayland with working PipeWire screen sharing
+  via xdg-desktop-portal and zero DOM injection.
+
+  Why it stands out:
+  - Native Wayland + PipeWire screen sharing with built-in picker fallback
+  - Crisp fractional scaling with no XWayland blur (core24 + gnome extension)
+  - Zero DOM injection (BaseWindow + separate WebContentsViews)
+  - Hardened security: strict confinement, sandboxed renderers, contextIsolation,
+    and explicit host & permission allowlists
+  - Low idle CPU, responsive calls: backgroundThrottling on main view (measured:
+    0.5% open -> 0.0% CPU tray) while popped-out meetings stay unthrottled
+  - Lean ~102 MB trimmed build sharing host GNOME & Mesa runtimes
 
   Features:
-  - Native Wayland & PipeWire screen sharing with built-in picker fallback
   - Work/School (teams.microsoft.com) and Personal (teams.live.com) modes
-  - Custom GNOME-style title bar with right-side window controls
-  - Unread badge in system tray, keep-screen-awake, persistent zoom, always-on-top
+  - GNOME-style title bar, unread tray badge, keep awake, zoom & always-on-top
 
   Install:
     sudo snap install teams-wayland
