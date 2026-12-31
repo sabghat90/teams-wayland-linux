@@ -12,6 +12,8 @@
 [![teams-wayland](https://snapcraft.io/teams-wayland/badge.svg)](https://snapcraft.io/teams-wayland)
 [![teams-wayland](https://snapcraft.io/teams-wayland/trending.svg?name=0)](https://snapcraft.io/teams-wayland)
 
+![Teams Wayland screenshot](assets/screenshot.png)
+
 ---
 
 ## Why `teams-wayland`?

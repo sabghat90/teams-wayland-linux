@@ -18,6 +18,22 @@ description: |
   - Custom GNOME-style title bar with right-side window controls
   - Unread badge in system tray, keep-screen-awake, persistent zoom, always-on-top
 
+  Install:
+    sudo snap install teams-wayland
+
+  Connect media & power permissions (required for calls/meetings):
+    sudo snap connect teams-wayland:camera
+    sudo snap connect teams-wayland:audio-record
+    sudo snap connect teams-wayland:screen-inhibit-control
+
+  Update:
+    sudo snap refresh teams-wayland
+
+  Keyboard shortcuts:
+    Ctrl+= / Ctrl+- / Ctrl+0  Zoom in / out / reset
+    Ctrl+R                    Reload
+    Ctrl+Q                    Quit completely
+
 grade: stable
 confinement: strict
 license: MIT
