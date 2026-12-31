@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Teams Wayland
+Comment=Microsoft Teams client with Wayland/PipeWire screen sharing
+Exec=teams-wayland %U
+Icon=${SNAP}/usr/share/icons/hicolor/256x256/apps/teams-wayland.png
+Terminal=false
+Type=Application
+Categories=Network;InstantMessaging;Chat;VideoConference;
+StartupWMClass=teams-wayland

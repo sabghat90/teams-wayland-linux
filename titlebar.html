@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline';" />
+    <style>
+      * { box-sizing: border-box; user-select: none; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 36px;
+        overflow: hidden;
+        background: #242424;
+        color: #f3f4f6;
+        font-family: "Cantarell", "Ubuntu", system-ui, -apple-system, sans-serif;
+        border-bottom: 1px solid #333;
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 36px;
+        padding: 0 8px 0 8px;
+        gap: 8px;
+        -webkit-app-region: drag;
+      }
+      .left, .controls {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex: 0 0 auto;
+        -webkit-app-region: no-drag;
+      }
+      .mode-pill {
+        height: 22px;
+        margin-left: 4px;
+        padding: 0 9px;
+        border: 1px solid #3f3f46;
+        border-radius: 11px;
+        background: #2f3138;
+        color: #d4d4d8;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      }
+      .mode-pill:hover {
+        background: #3d404a;
+        border-color: #6264a7;
+        color: #ffffff;
+      }
+      .title {
+        flex: 1 1 auto;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: #e5e7eb;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding: 0 8px;
+      }
+      button.icon-btn {
+        width: 24px;
+        height: 24px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #d4d4d8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.12s ease, color 0.12s ease;
+      }
+      button.icon-btn:hover:not(:disabled) {
+        background: #363636;
+        color: #ffffff;
+      }
+      button.icon-btn:disabled {
+        opacity: 0.32;
+        cursor: default;
+      }
+      button.icon-btn.active {
+        background: #464775;
+        color: #ffffff;
+      }
+      button.ctrl {
+        width: 26px;
+        height: 26px;
+        border: none;
+        border-radius: 50%;
+        background: #363636;
+        color: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background 0.12s ease;
+      }
+      button.ctrl:hover {
+        background: #4a4a4a;
+      }
+      button.ctrl.close:hover {
+        background: #c42b1c;
+        color: #ffffff;
+      }
+      .divider {
+        width: 1px;
+        height: 16px;
+        background: #383838;
+        margin: 0 2px;
+      }
+      svg {
+        width: 12px;
+        height: 12px;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <div class="left">
+        <button class="icon-btn" id="back" title="Back" aria-label="Back" disabled>
+          <svg viewBox="0 0 12 12"><polyline points="7.5 2.5 4 6 7.5 9.5" /></svg>
+        </button>
+        <button class="icon-btn" id="forward" title="Forward" aria-label="Forward" disabled>
+          <svg viewBox="0 0 12 12"><polyline points="4.5 2.5 8 6 4.5 9.5" /></svg>
+        </button>
+        <button class="icon-btn" id="reload" title="Reload" aria-label="Reload">
+          <svg viewBox="0 0 12 12"><path d="M9.5 6a3.5 3.5 0 1 1-1-2.45" /><polyline points="9.5 1.8 9.5 4.2 7.1 4.2" /></svg>
+        </button>
+        <button class="mode-pill" id="mode" title="Switch between Work/School and Personal Teams">Work</button>
+      </div>
+      <div class="title" id="title">Microsoft Teams</div>
+      <div class="controls">
+        <button class="icon-btn" id="pin" title="Always on top" aria-label="Always on top">
+          <svg viewBox="0 0 12 12"><path d="M4.2 2h3.6l-.5 3 1.7 1.8H3L4.7 5z" /><line x1="6" y1="6.8" x2="6" y2="10.2" /></svg>
+        </button>
+        <div class="divider"></div>
+        <button class="ctrl" id="min" title="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6" /></svg>
+        </button>
+        <button class="ctrl" id="max" title="Maximize" aria-label="Maximize">
+          <svg id="max-icon" viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" /></svg>
+        </button>
+        <button class="ctrl close" id="close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" /></svg>
+        </button>
+      </div>
+    </div>
+    <script>
+      const titleEl = document.getElementById('title');
+      const maxIcon = document.getElementById('max-icon');
+      const backBtn = document.getElementById('back');
+      const forwardBtn = document.getElementById('forward');
+      const modeBtn = document.getElementById('mode');
+      const pinBtn = document.getElementById('pin');
+
+      document.getElementById('back').addEventListener('click', () => window.titlebar.goBack());
+      document.getElementById('forward').addEventListener('click', () => window.titlebar.goForward());
+      document.getElementById('reload').addEventListener('click', () => window.titlebar.reload());
+      modeBtn.addEventListener('click', () => window.titlebar.toggleMode());
+      pinBtn.addEventListener('click', () => window.titlebar.toggleAlwaysOnTop());
+      document.getElementById('min').addEventListener('click', () => window.titlebar.minimize());
+      document.getElementById('max').addEventListener('click', () => window.titlebar.toggleMaximize());
+      document.getElementById('close').addEventListener('click', () => window.titlebar.close());
+
+      window.titlebar.onTitleChange((t) => {
+        if (t) titleEl.textContent = t;
+      });
+      window.titlebar.onMaximizeChange((isMax) => {
+        maxIcon.innerHTML = isMax
+          ? '<path d="M3.5 4.2V2.7a.7.7 0 0 1 .7-.7h5.1a.7.7 0 0 1 .7.7v5.1a.7.7 0 0 1-.7.7H7.8" /><rect x="2" y="4" width="6" height="6" rx="0.8" />'
+          : '<rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1" />';
+      });
+      window.titlebar.onStateChange((state) => {
+        if (!state) return;
+        if (typeof state.canGoBack === 'boolean') backBtn.disabled = !state.canGoBack;
+        if (typeof state.canGoForward === 'boolean') forwardBtn.disabled = !state.canGoForward;
+        if (state.mode) modeBtn.textContent = state.mode === 'personal' ? 'Personal' : 'Work';
+        if (typeof state.alwaysOnTop === 'boolean') pinBtn.classList.toggle('active', state.alwaysOnTop);
+      });
+    </script>
+  </body>
+</html>
