@@ -9,6 +9,9 @@
 
 [![Get it from the Snap Store](https://snapcraft.io/en/light/install.svg)](https://snapcraft.io/teams-wayland)
 
+[![teams-wayland](https://snapcraft.io/teams-wayland/badge.svg)](https://snapcraft.io/teams-wayland)
+[![teams-wayland](https://snapcraft.io/teams-wayland/trending.svg?name=0)](https://snapcraft.io/teams-wayland)
+
 ---
 
 ## Why `teams-wayland`?
