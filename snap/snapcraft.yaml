@@ -8,39 +8,35 @@ source-code: https://github.com/sabghat90/teams-wayland-linux
 issues: https://github.com/sabghat90/teams-wayland-linux/issues
 website: https://github.com/sabghat90/teams-wayland-linux
 description: |
-  An unofficial Electron 37 desktop client for Microsoft Teams (Work/School and
-  Personal) built for native Linux Wayland with working PipeWire screen sharing
-  via xdg-desktop-portal and zero DOM injection.
+  An unofficial **Electron 37** desktop client for **Microsoft Teams** (Work/School and Personal) built for native Linux Wayland with working **PipeWire screen sharing** via `xdg-desktop-portal` and **zero DOM injection**.
 
-  Why it stands out:
-  - Native Wayland + PipeWire screen sharing with built-in picker fallback
-  - Crisp fractional scaling with no XWayland blur (core24 + gnome extension)
-  - Zero DOM injection (BaseWindow + separate WebContentsViews)
-  - Hardened security: strict confinement, sandboxed renderers, contextIsolation,
-    and explicit host & permission allowlists
-  - Low idle CPU, responsive calls: backgroundThrottling on main view (measured:
-    0.5% open -> 0.0% CPU tray) while popped-out meetings stay unthrottled
-  - Lean ~102 MB trimmed build sharing host GNOME & Mesa runtimes
+  **Why it stands out:**
+  * Native Wayland + PipeWire screen sharing with built-in picker fallback
+  * Crisp fractional scaling (_no XWayland blur_) on `core24` + `gnome`
+  * Zero DOM injection (`BaseWindow` + separate `WebContentsView`s)
+  * Hardened security: `strict` confinement, sandboxed renderers, `contextIsolation`, and explicit host & permission allowlists
+  * Low idle CPU, responsive calls: `backgroundThrottling` on main view (_measured: 0.5% open → 0.0% CPU closed to tray_) while popped-out meetings stay unthrottled
+  * Lean ~102 MB trimmed build sharing host GNOME & Mesa runtimes
 
-  Features:
-  - Work/School (teams.microsoft.com) and Personal (teams.live.com) modes
-  - GNOME-style title bar, unread tray badge, keep awake, zoom & always-on-top
+  **Features:**
+  * Work/School (`teams.microsoft.com`) and Personal (`teams.live.com`) modes
+  * GNOME-style title bar, unread tray badge, keep awake, zoom & always-on-top
 
-  Install:
-    sudo snap install teams-wayland
+  **Install:** `sudo snap install teams-wayland`
 
-  Connect media & power permissions (required for calls/meetings):
-    sudo snap connect teams-wayland:camera
-    sudo snap connect teams-wayland:audio-record
-    sudo snap connect teams-wayland:screen-inhibit-control
+  **Connect media & power permissions (required for calls/meetings):**
+     sudo snap connect teams-wayland:camera
+     sudo snap connect teams-wayland:audio-record
+     sudo snap connect teams-wayland:screen-inhibit-control
 
-  Update:
-    sudo snap refresh teams-wayland
+  **Update:** `sudo snap refresh teams-wayland`
 
-  Keyboard shortcuts:
-    Ctrl+= / Ctrl+- / Ctrl+0  Zoom in / out / reset
-    Ctrl+R                    Reload
-    Ctrl+Q                    Quit completely
+  **Keyboard shortcuts:**
+  * `Ctrl+=` / `Ctrl+-` / `Ctrl+0` — Zoom in / out / reset
+  * `Ctrl+R` — Reload
+  * `Ctrl+Q` — Quit completely
+
+  Source: https://github.com/sabghat90/teams-wayland-linux
 
 grade: stable
 confinement: strict
